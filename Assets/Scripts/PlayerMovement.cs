@@ -25,6 +25,8 @@ public class PlayerMovement : MonoBehaviour
     private float coyoteTimeCounter;
     private float jumpBufferCounter;
 
+    private bool isDead = false;
+
     void Start()
     {
         controller = GetComponent<CharacterController>();
@@ -34,6 +36,8 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        if (isDead) return;
+
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
 
@@ -104,4 +108,20 @@ public class PlayerMovement : MonoBehaviour
             animator.SetBool("isWalking", isWalking);
         }
     }
+
+    public void Die()
+    {
+        if (isDead) return;
+
+        isDead = true;
+
+        if (animator != null)
+        {
+            animator.SetBool("isWalking", false);
+            animator.SetTrigger("Die");
+        }
+
+        Cursor.lockState = CursorLockMode.None;
+    }
+
 }
