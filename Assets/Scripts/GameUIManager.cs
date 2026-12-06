@@ -4,6 +4,8 @@ using TMPro;
 
 public class GameUIManager : MonoBehaviour
 {
+    public static GameUIManager Instance;
+
     [Header("Panel UI")]
     public GameObject gameplayHUD;
     public GameObject winPanel;
@@ -15,6 +17,18 @@ public class GameUIManager : MonoBehaviour
     public TextMeshProUGUI loseScoreText;
 
     private int currentScore = 0;
+
+    void Awake() // Tambahkan Awake() sebelum Start()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
 
     void Start()
     {
@@ -52,20 +66,20 @@ public class GameUIManager : MonoBehaviour
         gameplayHUD.SetActive(false);
         losePanel.SetActive(true);
         loseScoreText.text = "Skor Akhir: " + currentScore;
-        Time.timeScale = 0f;
+        Time.timeScale = 0.5f;
     }
 
     // Hubungkan ke tombol Retry / Play Again (mengulang scene Gameplay)
     public void RestartGame()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        SceneManager.LoadScene("WelcomeScene");
     }
 
     // Hubungkan ke tombol Home / Main Menu (kembali ke scene MainMenu)
     public void BackToMainMenu()
     {
         Time.timeScale = 1f; // Wajib dikembalikan ke 1 sebelum pindah scene
-        SceneManager.LoadScene("MainMenu");
+        SceneManager.LoadScene("WelcomeScene");
     }
 }
