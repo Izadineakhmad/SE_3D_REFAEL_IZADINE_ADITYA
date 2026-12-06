@@ -9,10 +9,8 @@ public class CoinDetector : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
 
-        if (impactSound != null)
-            AudioSource.PlayClipAtPoint(impactSound, transform.position);
-
-        FindFirstObjectByType<GameUIManager>()?.AddScore(scoreValue);
+        if (impactSound != null) AudioSource.PlayClipAtPoint(impactSound, transform.position);
+        GameDataManager.Instance.AddScore(scoreValue);
         Destroy(gameObject);
     }
 }

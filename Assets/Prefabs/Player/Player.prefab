@@ -107,7 +107,7 @@ MonoBehaviour:
   coyoteTime: 0.15
   jumpBufferTime: 0.15
   playerCamera: {fileID: 7566517659161081035}
-  mouseSensitivity: 750
+  mouseSensitivity: 100
 --- !u!143 &4384738095229989978
 CharacterController:
   m_ObjectHideFlags: 0

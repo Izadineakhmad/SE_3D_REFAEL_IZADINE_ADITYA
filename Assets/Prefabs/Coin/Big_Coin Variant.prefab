@@ -10,23 +10,23 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3988928002108049370, guid: 33ec6aad02e4c6440b439c0b50611534, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.8181818
+      value: 4.5168777
       objectReference: {fileID: 0}
     - target: {fileID: 3988928002108049370, guid: 33ec6aad02e4c6440b439c0b50611534, type: 3}
       propertyPath: m_LocalScale.y
-      value: 2
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 3988928002108049370, guid: 33ec6aad02e4c6440b439c0b50611534, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.8181818
+      value: 3.6363635
       objectReference: {fileID: 0}
     - target: {fileID: 3988928002108049370, guid: 33ec6aad02e4c6440b439c0b50611534, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.312
+      value: -3.4225
       objectReference: {fileID: 0}
     - target: {fileID: 3988928002108049370, guid: 33ec6aad02e4c6440b439c0b50611534, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3988928002108049370, guid: 33ec6aad02e4c6440b439c0b50611534, type: 3}
       propertyPath: m_LocalPosition.z
@@ -67,6 +67,18 @@ PrefabInstance:
     - target: {fileID: 4185586464913900186, guid: 33ec6aad02e4c6440b439c0b50611534, type: 3}
       propertyPath: m_Name
       value: Big_Coin Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 6084402888569115572, guid: 33ec6aad02e4c6440b439c0b50611534, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.42352
+      objectReference: {fileID: 0}
+    - target: {fileID: 6084402888569115572, guid: 33ec6aad02e4c6440b439c0b50611534, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.38501817
+      objectReference: {fileID: 0}
+    - target: {fileID: 6084402888569115572, guid: 33ec6aad02e4c6440b439c0b50611534, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.42352
       objectReference: {fileID: 0}
     - target: {fileID: 8428515748764875638, guid: 33ec6aad02e4c6440b439c0b50611534, type: 3}
       propertyPath: scoreValue

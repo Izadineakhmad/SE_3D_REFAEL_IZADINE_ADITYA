@@ -4,8 +4,6 @@ using TMPro;
 
 public class GameUIManager : MonoBehaviour
 {
-    public static GameUIManager Instance;
-
     [Header("Panel UI")]
     public GameObject gameplayHUD;
     public GameObject winPanel;
@@ -16,70 +14,84 @@ public class GameUIManager : MonoBehaviour
     public TextMeshProUGUI winScoreText;
     public TextMeshProUGUI loseScoreText;
 
-    private int currentScore = 0;
-
-    void Awake() // Tambahkan Awake() sebelum Start()
+    void Start()
     {
-        if (Instance == null)
+        if (gameplayHUD != null) gameplayHUD.SetActive(true);
+        if (winPanel != null) winPanel.SetActive(false);
+        if (losePanel != null) losePanel.SetActive(false);
+
+        Time.timeScale = 1f;
+
+        if (GameDataManager.Instance != null)
         {
-            Instance = this;
+            GameDataManager.Instance.OnScoreChanged += HandleScoreChanged;
+            UpdateScoreUI(GameDataManager.Instance.currentScore);
         }
         else
         {
-            Destroy(gameObject);
+            UpdateScoreUI(0);
         }
     }
 
-    void Start()
+    void OnDestroy()
     {
-        // Langsung mulai gameplay tanpa Welcome Panel
-        gameplayHUD.SetActive(true);
-        winPanel.SetActive(false);
-        losePanel.SetActive(false);
-
-        currentScore = 0;
-        UpdateScoreUI();
-        Time.timeScale = 1f;
+        if (GameDataManager.Instance != null)
+        {
+            GameDataManager.Instance.OnScoreChanged -= HandleScoreChanged;
+        }
     }
 
-    public void AddScore(int points)
+    void HandleScoreChanged(int newScore)
     {
-        currentScore += points;
-        UpdateScoreUI();
+        UpdateScoreUI(newScore);
     }
 
-    void UpdateScoreUI()
+    void UpdateScoreUI(int score)
     {
-        inGameScoreText.text = "Skor: " + currentScore;
+        if (inGameScoreText != null)
+        {
+            inGameScoreText.text = "Skor: " + score;
+        }
     }
 
     public void TriggerWin()
     {
-        gameplayHUD.SetActive(false);
-        winPanel.SetActive(true);
-        winScoreText.text = "Skor Akhir: " + currentScore;
+        Cursor.lockState = CursorLockMode.None;
+
+        int finalScore = GameDataManager.Instance != null ? GameDataManager.Instance.currentScore : 0;
+
+        if (gameplayHUD != null) gameplayHUD.SetActive(false);
+        if (winPanel != null) winPanel.SetActive(true);
+        if (winScoreText != null) winScoreText.text = "Skor Akhir: " + finalScore;
+
         Time.timeScale = 0f;
     }
 
     public void TriggerLose()
     {
-        gameplayHUD.SetActive(false);
-        losePanel.SetActive(true);
-        loseScoreText.text = "Skor Akhir: " + currentScore;
+        Cursor.lockState = CursorLockMode.None;
+        int finalScore = GameDataManager.Instance != null ? GameDataManager.Instance.currentScore : 0;
+
+        if (gameplayHUD != null) gameplayHUD.SetActive(false);
+        if (losePanel != null) losePanel.SetActive(true);
+        if (loseScoreText != null) loseScoreText.text = "Skor Akhir: " + finalScore;
+
         Time.timeScale = 0.5f;
     }
 
-    // Hubungkan ke tombol Retry / Play Again (mengulang scene Gameplay)
     public void RestartGame()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("WelcomeScene");
+        if (GameDataManager.Instance != null)
+        {
+            GameDataManager.Instance.ResetScore();
+        }
+        SceneManager.LoadScene("GameplayScene");
     }
 
-    // Hubungkan ke tombol Home / Main Menu (kembali ke scene MainMenu)
     public void BackToMainMenu()
     {
-        Time.timeScale = 1f; // Wajib dikembalikan ke 1 sebelum pindah scene
+        Time.timeScale = 1f;
         SceneManager.LoadScene("WelcomeScene");
     }
 }

@@ -120,8 +120,6 @@ public class PlayerMovement : MonoBehaviour
             animator.SetBool("isWalking", false);
             animator.SetTrigger("Die");
         }
-
-        Cursor.lockState = CursorLockMode.None;
     }
 
 }
